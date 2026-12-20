@@ -9,7 +9,7 @@ read DRIVE
 DRIVE=${DRIVE:-sdb}
 # Assign variable for drive name
 
-printf "\n Do you want to zap the filesystem or scrub the drive "$DRIVE"? \n [1 = Zap, 2 = Scrub, default = 1]"
+printf "\n Do you want to zap the filesystem, scrub (write random), or annihilate (write random 3 times) "$DRIVE"? \n [1 = Zap, 2 = Scrub, 3 = Annihilate, default = 1]"
 read CHOOSE
 # New branching path to either wipe file system or perform full drive wipe
 
@@ -22,6 +22,9 @@ if [ $CHOOSE -eq 1 ]; then
 elif [ $CHOOSE -eq 2 ]; then
 	sudo dd if=/dev/urandom of="/dev/$DRIVE" bs=4M oflag=direct status=progress
     # Option 2: full drive overwrite with random data
+elif [ $CHOOSE -eq 3 ]; then
+    sudo shred -v -n 3 "/dev/$DRIVE"
+    # Option 3: Multi-pass drive overwrite
 else
 	exit
 fi # Invalid inputs exit the script
