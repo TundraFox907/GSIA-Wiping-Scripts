@@ -23,7 +23,7 @@ elif [ $CHOOSE -eq 2 ]; then
 	sudo dd if=/dev/urandom of="/dev/$DRIVE" bs=4M oflag=direct status=progress
     # Option 2: full drive overwrite with random data
 elif [ $CHOOSE -eq 3 ]; then
-    sudo shred -v -n 3 "/dev/$DRIVE"
+    sudo shred -v -n 2 -z "/dev/$DRIVE"
     # Option 3: Multi-pass drive overwrite
 else
 	exit
