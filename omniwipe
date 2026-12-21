@@ -9,7 +9,7 @@ read DRIVE
 DRIVE=${DRIVE:-sdb}
 # Assign variable for drive name
 
-printf "\n Do you want to zap the filesystem, scrub (write random), or annihilate (write random 3 times) "$DRIVE"? \n [1 = Zap, 2 = Scrub, 3 = Annihilate, default = 1]"
+printf "\n You have selected "$DRIVE". \n Do you want to zap (Wipe FS), scrub (random write), or annihilate (2 random + zero)  \n [1 = Zap, 2 = Scrub, 3 = Annihilate, default = 1] "
 read CHOOSE
 # New branching path to either wipe file system or perform full drive wipe
 
